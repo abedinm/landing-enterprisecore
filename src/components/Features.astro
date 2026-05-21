@@ -1,0 +1,34 @@
+---
+const modules = [
+  { name: 'Finance & Accounting',  count: 15, items: ['Invoices+PDF', 'Expenses', 'Payroll', 'Tax', 'Budgets', 'P&L', 'Balance Sheet', 'Cash Flow', 'Forecast', 'Currency', 'Multi-currency', 'Recurring', 'Vendor payments', 'Audit trail', 'Dashboard'] },
+  { name: 'Human Resources',       count: 12, items: ['Employees', 'Attendance', 'Leave', 'Reviews', 'Recruitment', 'Onboarding', 'Org chart', 'Payslips+PDF', 'Training', 'Self-service', 'Discipline', 'Analytics'] },
+  { name: 'CRM',                    count: 12, items: ['Customers', 'Leads', 'Pipeline (Kanban)', 'Quotes', 'Proposals', 'Contracts', 'Campaigns', 'Comm log', 'Follow-ups', 'Forecast', 'Segments', 'Analytics'] },
+  { name: 'Project Management',     count: 10, items: ['Kanban', 'Gantt', 'Sprints', 'Milestones', 'Time tracker', 'Resources', 'Workload', 'Scheduler', 'Meetings', 'Analytics'] },
+  { name: 'Inventory',              count: 10, items: ['Catalog', 'Stock', 'Warehouse', 'POs', 'Suppliers', 'Shipments', 'Returns', 'Alerts', 'Barcode', 'Analytics'] },
+  { name: 'Documents',              count: 8,  items: ['Editor', 'PDF export', 'E-signature', 'Templates', 'Organizer', 'Versions', 'Bulk rename', 'Sharing'] },
+  { name: 'Communication',          count: 8,  items: ['Messages', 'Announcements', 'Meetings', 'Calendar', 'Notes', 'Polls', 'Wiki', 'Feedback'] },
+  { name: 'Security & Compliance',  count: 7,  items: ['Access', 'Audit log', 'Login monitor', 'GDPR', 'Compliance', 'Backups', 'Vault'] },
+  { name: 'AI Coding Assistant',    count: 15, items: ['Monaco editor', 'File tree', 'Terminal', 'AI chat', 'Code generation', 'Explain + docstrings', 'Bug fixer', 'Code review', 'Multi-file edit', 'Git', '60+ languages', 'Snippets', 'API tester', 'NL→SQL', 'Regex builder'] },
+  { name: 'AI Brain & Knowledge',   count: 12, items: ['Writer', 'Meeting summary', 'Forecast', 'Sentiment', 'Smart search', 'Contract risk', 'Chatbot builder', 'Usage dashboard', 'RAG over docs', 'Streaming chat', 'Citations', 'Ollama manager'] },
+];
+---
+<section id="features" class="max-w-6xl mx-auto px-6 py-24 border-t border-white/5">
+  <p class="text-sm font-medium text-brand-500 mb-3 uppercase tracking-wide">What's in the box</p>
+  <h2 class="text-3xl sm:text-4xl font-bold mb-3">109 tools across 10 module groups.</h2>
+  <p class="text-slate-400 mb-12 max-w-2xl">Every tool ships with the installer. No upsell paywalls. Pick the ones you need; ignore the rest.</p>
+
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {modules.map((m) => (
+      <div class="bg-white/5 border border-white/10 rounded-xl p-5">
+        <div class="flex items-baseline justify-between mb-3">
+          <h3 class="font-semibold">{m.name}</h3>
+          <span class="text-xs text-brand-500 font-mono">×{m.count}</span>
+        </div>
+        <ul class="text-sm text-slate-400 space-y-1">
+          {m.items.slice(0, 5).map((i) => <li>· {i}</li>)}
+          {m.items.length > 5 && <li class="text-slate-500 text-xs">+ {m.items.length - 5} more</li>}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

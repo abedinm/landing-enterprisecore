@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import WhyOffline from '../components/WhyOffline.astro';
+import Features from '../components/Features.astro';
+import Pricing from '../components/Pricing.astro';
+import FAQ from '../components/FAQ.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout
+  title="Your whole business on your own computer"
+  description="EnterpriseCore is an offline-first Windows app with 109 business tools plus an AI coding assistant. One $99 payment. No SaaS subscription. Your data never leaves your machine."
+  url="https://enterprisecore.app"
+>
+  <Nav />
+  <main>
+    <Hero />
+    <WhyOffline />
+    <Features />
+    <Pricing />
+    <FAQ />
+  </main>
+  <Footer />
+</BaseLayout>

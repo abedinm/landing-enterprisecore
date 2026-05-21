@@ -1,0 +1,59 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  url?: string;
+}
+const { title, description, url = 'https://enterprisecore.app' } = Astro.props;
+const fullTitle = `${title} — EnterpriseCore AI Suite`;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0a0e1a" />
+  <link rel="canonical" href={url} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={url} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="https://enterprisecore.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content="https://enterprisecore.app/og.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+
+  <script type="application/ld+json" is:inline>
+    {`
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "EnterpriseCore AI Suite",
+      "operatingSystem": "Windows",
+      "applicationCategory": "BusinessApplication",
+      "offers": { "@type": "Offer", "price": "99", "priceCurrency": "USD" }
+    }
+    `}
+  </script>
+</head>
+<body class="bg-brand-900 text-white antialiased font-sans">
+  <slot />
+</body>
+</html>
+<style is:global>
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body { background-image:
+    radial-gradient(at 20% 0%, rgba(62,111,255,0.10) 0%, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(168,110,255,0.06) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+</style>
